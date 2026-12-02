@@ -6,6 +6,30 @@ Follow each step in order. Do not proceed until the current step has been comple
 
 # Project Setup
 
+## Step 0 (Optional) - Run Spec Grill
+
+If you want to pressure-test your plan, surface blind spots, or quickly shape a rough idea before writing `spec.md`, open an AI agent.
+
+Copy and paste:
+
+```text
+Use the instructions in skills/spec-grill.md.
+
+Here is my initial plan / idea:
+[Describe your project, intended architecture, constraints, and any questions you want challenged]
+
+Interview me round by round until we have a shared understanding covering all sections of spec-template.md.
+```
+Answer each round of questions until the agent returns:
+
+```text
+GRILL COMPLETE
+```
+
+- [ ] `spec-grill` completed (if used)
+
+
+
 ## Step 1 - Create Specification
 
 Create:
@@ -30,6 +54,18 @@ Project Constraints
 Authentication
 Acceptance Criteria
 Required External Dependencies
+```
+
+If using skills/spec-writer.md, copy and paste:
+
+```text
+Read spec-template.md.
+
+Use the instructions in skills/spec-writer.md.
+
+Synthesize our settled decisions into spec.md.
+
+Do not invent requirements or guess unresolved details.
 ```
 
 - [ ] `spec.md` completed
@@ -178,7 +214,7 @@ Read:
 - tasks.md
 - test-spec.md
 
-Use the instructions in agent/coding.md.
+Use the instructions in agents/coding.md.
 
 Implement all tasks.
 
@@ -215,7 +251,7 @@ Read:
 - generated source code
 - test-spec.md
 
-Use the instructions in agent/tester.md.
+Use the instructions in agents/tester.md.
 
 Execute all tests and return results.
 ```
@@ -281,6 +317,7 @@ Update:
 ```text
 spec.md
 ```
+(Optionally run skills/spec-grill.md first if the change introduces new design trade-offs.)
 
 - [ ] Specification updated
 
@@ -360,7 +397,7 @@ Review the impact of the specification change.
 
 Update implementation as required.
 
-Continue using agent/coding.md.
+Continue using agents/coding.md.
 ```
 
 - [ ] Existing code reviewed

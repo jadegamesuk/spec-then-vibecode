@@ -12,20 +12,22 @@ Spec Then Vibecode is a specification-driven workflow that treats AI as an imple
 ## Workflow
 
 ```text
-spec.md
-    ↓
-scope-audit
-    ↓
-spec-audit
-    ↓
-task-planner
-    ↓
+[spec-grill] (optional)
+      ↓
+[spec-writer] (optional) → spec.md
+      ↓
+  scope-audit
+      ↓
+   spec-audit
+      ↓
+  task-planner
+      ↓
 test-spec-generator
-    ↓
-coding-agent
-    ↓
-tester
-    ↓
+      ↓
+  coding-agent
+      ↓
+     tester
+      ↓
 compliance-auditor
 ```
 
@@ -61,7 +63,12 @@ Required External Dependencies
 ## Repository Structure
 
 ```text
+docs/
+└── full-methodology.md
+
 skills/
+├── spec-grill.md
+├── spec-writer.md
 ├── scope-audit.md
 ├── spec-audit.md
 ├── task-planner.md
@@ -71,31 +78,42 @@ skills/
 agents/
 ├── coding.md
 └── tester.md
+
+quickstart.md
+spec-template.md
 ```
 
 ## Process
 
+### Spec Grilling (Optional)
+
+Interviews the user round by round with concrete options and trade-offs to surface blind spots, edge cases, and non-goals before `spec.md` is written.
+
+### Spec Writing (Optional)
+
+Synthesizes settled decisions from `spec-grill` into `spec.md` using `spec-template.md` without inventing unconfirmed requirements.
+
 ### Scope Audit
 
-Validates that the proposed solution is appropriately scoped and capable of achieving the stated goal.
+Validates that the proposed solution is appropriately scoped, internally consistent, and realistically capable of achieving the stated goal without overengineering or missing critical assumptions.
 
 ### Specification Audit
 
-Validates that the specification can be implemented exactly as written and identifies ambiguities, contradictions, missing requirements, and undefined behaviour.
+Validates that the specification can be implemented and verified exactly as written and identifies missing requirements, ambiguities, contradictions, undefined behaviour, and edge cases.
 
 ### Task Planning
 
-Converts the approved specification into implementation tasks.
+Converts the approved specification into ordered, independently completable implementation tasks in `tasks.md`.
 
 ### Test Specification Generation
 
-Creates tests derived from requirements and acceptance criteria.
+Creates tests derived from requirements and acceptance criteria in `test-spec.md`.
 
 ### Coding
 
-Implements the approved specification.
+Implements all tasks from `spec.md`, `tasks.md`, and `test-spec.md` without inferring requirements or adding unrequested functionality.
 
-If a requirement is unclear:
+If information is missing or implementation cannot continue:
 
 ```text
 Specification clarification required.
@@ -103,17 +121,16 @@ Specification clarification required.
 
 ### Testing
 
-Executes tests generated from the approved test specification.
+Executes the tests defined in `test-spec.md` against the generated code without inventing extra tests or redefining expected behaviour.
 
 ### Compliance Audit
 
 Verifies:
 
-- Every requirement implemented
-- Every acceptance criterion implemented
+- Every requirement, acceptance criterion, and task is implemented
 - Every test exists and passes
-- No undocumented functionality exists
-- No specified functionality is missing
+- No undocumented functionality or contradictory behaviour exists
+- Technologies, project constraints, and required external dependencies are respected
 
 ## Limitations
 
@@ -121,4 +138,4 @@ This workflow can only validate information explicitly written in the specificat
 
 ## Detailed Documentation
 
-See the individual files under `skills/` and `agents/` for complete prompts and behaviour definitions.
+See `quickstart.md`, `docs/full-methodology.md`, and the individual files under `skills/` and `agents/` for step-by-step instructions and full prompt definitions.

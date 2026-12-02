@@ -1,129 +1,191 @@
-### Spec driven vibe coding Steps
+### Spec-Driven Vibe Coding Steps
 
-Given my goals to complete some projects using AI, I have been thinking that it would be best to document what I want rigously and have the LLM implement it exactly. It seems that for effective code generation, rather than vibe coding a solution, it should be fully speced out so I fully know what the out is that I am getting. I've been thinking about the best way to do this and have come up with the following structure:
+Given my goal to complete projects reliably using AI, it works best to document what I want rigorously first and have the LLM implement it exactly. Rather than vibe coding a solution from scratch, fully specifying the system upfront ensures I know the exact output I am getting.
 
-- Write `spec.md` 
+The methodology follows these steps:
 
-   Headers:
-	- Goal: overarching target that explains what the code should do (e.g. translate video uploaded by user)
-	- In Scope: specific things the code should contain to reach goal (e.g. HTML5, web interface )
-	- Out of Scope: specific things the code should NOT contain to reach goal (e.g. API, authentication, 1GB file limit, billing, admin dashboard)
-	- User Workflow: steps the end user will click through to use the product (e.g. upload file, download translated file)
-	- Requirements: Things the code ought to have (e.g. minimal options, HTML5, CSS, error capturing, max 1 video upload at a time)
-	- Frontend: frontend solution (e.g. React, Electron)
-	- Backend: backend solution (e.g. NodeJS)
-	- Database: database backend solution (e.g. Postress, SQLlite)
-	- Storage: storage solution: (e.g. S3, disk)
-  - Project Constraints (e.g. Ubuntu 24.04 only, offline, GPU-required, max RAM usage 8GB, Docker Compose)
-  - Authentication: defines how users will authenticate to use product (e.g. None, Google login, OAuth2, cookies)
-  - Acceptance Criteria (e.g. user upload file, user informed upload successful, specific file formats only, updating progress bar 
-  - Required External Dependencies (e.g. none)
+---
 
-- `spec.md` is handed to a read-only agent via a skill, `scope-audit`, that reads `spec.md` to check if the goal and scope is met and nothing more. The agent will check if `spec.md` contains enough information to answer this question accurately (is this overengineered? Identify business, usage, scale or operational assumptions
-required to validate scope. Do the decisions made allow the goal to be reached and nothing else? Are there any missing business assumptions, etc.) Anything else relevant and not explicitly stated in `spec.md` should be flagged to allow the user to fill in the missing information to accurately pass this test. The LLM should NOT 'fill in' any blanks or make any product decisions, although it can suggest them. Do not infer requirements, only report issues. Every issue found must reference section. It should suggest changes to fix those issues and they should be suggested based on high/medium/low severity. The severity definitions are shown below:
+#### 1. Optional Discovery (`spec-grill` & `spec-writer`)
 
-      - High severity: 
-        Goal cannot be achieved
-        Requirements cannot be implemented
-        Contradictory requirements exist
-        Critical information missing
+- **(Optional) `spec-grill`:** Before writing `spec.md`, an interactive agent uses `skills/spec-grill.md` to interview me round by round with concrete options and trade-offs across every section of `spec-template.md`. This surfaces blind spots, edge cases, and non-goals early until a shared understanding is reached (`GRILL COMPLETE`).
+- **`spec-writer`:** When `spec-grill` is used, `skills/spec-writer.md` synthesizes the settled decisions into `spec.md` using `spec-template.md` without inventing unconfirmed requirements. If I already have a clear plan, I can skip directly to writing `spec.md` manually.
 
-      - Medium severity:
-        Behavour ambigious
-        Edge case undefined
-        Acceptance criteria incomplete
+---
 
-      - Low severity:
-        Clarity issue
-        Style issue
-        Improvement suggestion
+#### 2. Write `spec.md`
 
-The format for `scope-audit` should look like:
+`spec.md` uses the exact top-level headings defined in `spec-template.md`:
 
-          Output:
+- `# Goal`: Overarching target that explains what the software should do (e.g., translate a video uploaded by the user)
+- `# In Scope`: Specific capabilities the software must contain to reach the goal (e.g., HTML5 web interface)
+- `# Out of Scope`: Specific capabilities the software must NOT contain (e.g., public API, authentication, files over 1 GB, billing, admin dashboard)
+- `# User Workflow`: Step-by-step path the end user clicks through to use the product (e.g., upload file, monitor progress, download translated file)
+- `# Requirements`: Specific functional rules and limits the software must satisfy (e.g., minimal options, HTML5, CSS, explicit error handling, max 1 video upload at a time)
+- `# Frontend`: Frontend stack or UI solution (e.g., React, Electron, vanilla HTML/CSS/JS)
+- `# Backend`: Backend runtime or framework (e.g., Node.js, Python FastAPI)
+- `# Database`: Database engine (e.g., PostgreSQL, SQLite, or `None`)
+- `# Storage`: File or object storage mechanism (e.g., S3, local disk, or `None`)
+- `# Project Constraints`: Operational, hardware, or environment limits (e.g., Ubuntu 24.04 only, offline, GPU-required, max RAM usage 8 GB, Docker Compose)
+- `# Authentication`: How users authenticate to access the product (e.g., None, Google login, OAuth2, session cookies)
+- `# Acceptance Criteria`: Objectively verifiable outcomes required for completion (e.g., user uploads valid file, user is informed upload succeeded, invalid file formats rejected with clear error, progress bar updates during processing)
+- `# Required External Dependencies`: External APIs, models, or third-party services required (e.g., `None`)
 
-          PASS | FAIL
+---
 
-          High Severity:
-          ...
+#### 3. Scope Audit (`scope-audit`)
 
-          Medium Severity:
-          ...
+`spec.md` is handed to a read-only agent via `skills/scope-audit.md` to verify whether the proposed solution is appropriately scoped and capable of achieving the stated goal without overengineering or missing critical business, usage, scale, or operational assumptions.
 
-          Low Severity:
-          ...
+- The agent must NOT fill in blanks, infer requirements, or make product decisions.
+- Every issue must reference the relevant section, explain why it is a scope/feasibility issue, and state what assumption or boundary needs clarification.
+- Issues are categorized by severity:
+  - **High Severity:** Goal cannot be achieved with the defined scope; architecture or constraints make the solution infeasible; critical business, usage, scale, or operational assumption is missing.
+  - **Medium Severity:** Scope boundary between In Scope and Out of Scope is unclear; important usage, operational, or scale assumption is undefined; architecture decision appears unjustified for the goal; included functionality does not clearly support the stated goal.
+  - **Low Severity:** Clarity issue, style issue, or improvement suggestion.
 
-- I implement the suggested changes in `spec.md` and the above step is rerun until the `spec.md` passes successfully. A pass is defined as no remaining high or medium severity issues.
+Output format for `scope-audit`:
 
-- `spec.md` is read by a read-only agent via a skill, `spec-audit`, that reads `spec.md` to check if the steps are clear enough to be implemented as written. It should inform the user if things are unspecified, or there are edge cases not considered. The LLM should NOT 'fill in' any blanks in my description or make any product decisions. Do not infer requirements, only report issues, every issue must reference section. Check for missing, ambiguous or contradictory requirements. Check for undefined behaviour or missing edge cases. It should suggest changes to make to fix those issues and they should suggested changes based on high/medium/low severity
+```text
+PASS | FAIL
 
-The format for `spec-audit` should look like:
+High Severity:
+- ...
 
-          Output:
+Medium Severity:
+- ...
 
-          PASS | FAIL
+Low Severity:
+- ...
+```
 
-          High Severity:
-          ...
+I update `spec.md` to resolve all High and Medium severity findings and re-run `scope-audit` until it returns `PASS` (zero High or Medium severity issues remaining).
 
-          Medium Severity:
-          ...
+---
 
-          Low Severity:
-          ...
+#### 4. Specification Audit (`spec-audit`)
 
- - I implement the suggested changes in `spec.md` and the above step is rerun until the `spec.md` passes successfully. A pass is defined as no remaining high or medium severity issues.
+`spec.md` is reviewed by a read-only agent via `skills/spec-audit.md` to determine whether the specification can be implemented and verified exactly as written without developer assumptions.
 
-- `spec.md` is read by an agent via a skill, `task-planner`, that reads and splits all the work from `spec.md` into achieveable bulletpoints and writes this information into a new file, `tasks.md` 
+- The agent must NOT fill gaps, guess intent, add features, or make implementation decisions.
+- Every issue must reference the relevant section, explain why implementation or verification would be blocked, and describe what clarification is needed.
+- Issues are categorized by severity:
+  - **High Severity:** Requirement cannot be implemented as written; direct contradiction exists between requirements or sections; critical system behaviour is unspecified; critical implementation detail is missing.
+  - **Medium Severity:** Ambiguous behaviour that forces a developer assumption; edge case or error state undefined; acceptance criteria incomplete or not objectively verifiable; workflow step lacks a defined outcome.
+  - **Low Severity:** Clarity issue, style issue, or improvement suggestion.
 
-The format for `spec-audit` should look like:
+Output format for `spec-audit`:
 
-          Output:
+```text
+PASS | FAIL
 
-          tasks.md
+High Severity:
+- ...
 
+Medium Severity:
+- ...
 
-- An agent reads both `spec.md` and `tasks.md` via a new skill, `test-spec-generator`, and writes to a new file, `test-spec.md`. This skill lists tests to be created that are tied to the specifications written rather than code not yet produced. For example Test1: "upload valid video file" Expected: "Success" Test2: "upload invalid video file" Expected: "failure"
+Low Severity:
+- ...
+```
 
-The format for `test-spec-generator` should look like:
-          Output:
+I update `spec.md` to resolve all High and Medium severity findings and re-run `spec-audit` until it returns `PASS` (zero High or Medium severity issues remaining).
 
-          test-spec.md
+---
 
-- A coding agent opens `spec.md`, `tasks.md` and `test-spec.md` and implements each bulletpoint in `tasks.md`. The coding agent should only read those 3 files. It should not add features not present in `spec.md`, it should not substitute technologies listed in `spec.md`. Do not remove requirements listed in `spec.md`. Do not implement optional behaviour unless it is explicitly specified. If it isn't possible to implement something, it should not infer information, it should pause the implmentation and say "Specification clarification required.", and provide detail on what it specifically needs to continue. Once it has this information, it should ask look at all previously written code to see if the new information will cause any issues to the code already generated. 
+#### 5. Task Planning (`task-planner`)
 
-If the specification changes after implementation has begun then:
+`spec.md` is read by an agent via `skills/task-planner.md`, which breaks all work from `spec.md` into ordered, independently completable implementation tasks with clear success criteria and writes them to `tasks.md`.
 
-    - Update spec.md
-    - Re-run scope-audit
-    - Re-run spec-audit
-    - Re-generate tasks.md
-    - Re-generate test-spec.md
-    - Coding agent reviews existing implementation for impact
-    - Implementation resumes          
+Output format for `task-planner`:
 
-- Once completed, a tester agent creates tests based on `test-spec.md` to verify the code itself is working correctly
+```text
+tasks.md
+```
 
-- A skill `compliance-auditor` compares, `spec.md`, `tasks.md`, `test-spec.md` and the generated code itself. It's goal is to ask if there was anything implemented that wasn't specified or anything specified but not implemented. This passes if the following steps are met:
+---
 
-    - Every acceptance criterion implemented
-    - Every task implemented
-    - Every test in `test-spec.md` exists and passes
-    - No undocumented functionality exists
-    - No contradictory implementation exists
-    - No missing implementation exists
+#### 6. Test Specification Generation (`test-spec-generator`)
 
-The format for `compliance-auditor` should look like:
+An agent reads both `spec.md` and `tasks.md` via `skills/test-spec-generator.md` and generates `test-spec.md`. Each test case maps directly to a requirement or acceptance criterion (with Test ID, Requirement, Preconditions, Action, and Expected Result) rather than implementation guesses.
 
-        Output:
+Output format for `test-spec-generator`:
 
-        PASS | FAIL
+```text
+test-spec.md
+```
 
-        Implemented but not specified:
-        ...
+---
 
-        Specified but not implemented:
-        ...
+#### 7. Implementation (`agents/coding.md`)
 
-        Acceptance criteria status:
-        ...
+A coding agent reads `spec.md`, `tasks.md`, and `test-spec.md` and implements every task in `tasks.md`.
+
+- The coding agent may only use information contained in those three files.
+- It must NOT infer requirements, add unrequested functionality, remove requirements, substitute technologies, or implement optional behaviour unless explicitly specified.
+- If missing or ambiguous information blocks implementation, the coding agent must stop immediately, output `Specification clarification required.`, and list the missing information, related section, and why implementation is blocked.
+- Once clarification is added to `spec.md`, the coding agent reviews previously generated code for impact, refactors if needed, and resumes implementation.
+
+---
+
+#### 8. Testing (`agents/tester.md`)
+
+A testing agent reads `test-spec.md` and the generated source code, implements/executes the exact test cases defined in `test-spec.md` without inventing extra tests or redefining expected behaviour, and reports `PASS` or `FAIL` with per-test results.
+
+---
+
+#### 9. Compliance Audit (`compliance-auditor`)
+
+A read-only agent runs `skills/compliance-auditor.md` to compare `spec.md`, `tasks.md`, `test-spec.md`, the generated source code, and the test results.
+
+It verifies that:
+
+- Every requirement is implemented
+- Every acceptance criterion is implemented
+- Every task is implemented
+- Every test in test-spec.md exists and passes
+- No undocumented functionality exists
+- No contradictory behaviour or constraint/dependency violations exist
+
+Output format for `compliance-auditor`:
+
+```text
+PASS | FAIL
+
+Implemented but not specified:
+- ...
+
+Specified but not implemented:
+- ...
+
+Failed Acceptance Criteria:
+- ...
+
+Constraint Violations:
+- ...
+
+Dependency Violations:
+- ...
+
+Summary:
+- Requirement Coverage
+- Task Coverage
+- Test Coverage
+
+Overall Status:
+PASS | FAIL
+```
+
+---
+
+#### 10. Handling Specification Changes After Implementation Starts
+
+If requirements change once coding has begun:
+
+- Update spec.md (optionally running skills/spec-grill.md first for new trade-offs)
+- Re-run skills/scope-audit.md until PASS
+- Re-run skills/spec-audit.md until PASS
+- Regenerate tasks.md via skills/task-planner.md
+- Regenerate test-spec.md via skills/test-spec-generator.md
+- Have the coding agent review existing code for impact, refactor as needed, and resume implementation
+- Re-run agents/tester.md and skills/compliance-auditor.md
