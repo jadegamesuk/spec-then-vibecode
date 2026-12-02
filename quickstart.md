@@ -28,7 +28,7 @@ GRILL COMPLETE
 
 - [ ] `spec-grill` completed (if used)
 
-
+---
 
 ## Step 1 - Create Specification
 
