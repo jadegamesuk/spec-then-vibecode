@@ -143,7 +143,7 @@ It verifies that:
 - Every requirement is implemented
 - Every acceptance criterion is implemented
 - Every task is implemented
-- Every test in test-spec.md exists and passes
+- Every test in `test-spec.md` exists and passes
 - No undocumented functionality exists
 - No contradictory behaviour or constraint/dependency violations exist
 
