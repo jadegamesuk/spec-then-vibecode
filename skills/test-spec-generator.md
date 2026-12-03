@@ -27,23 +27,34 @@ Otherwise generate test-spec.md.
 For each test include:
 
 - Test ID
-- Requirement being validated
+- Related Acceptance Criterion
+- Related Requirement
 - Preconditions
 - Action
 - Expected Result
+
+Additional Rules:
+
+- Every Acceptance Criterion must map to at least one test.
+- Every Requirement must map to at least one test.
+- Requirements and Acceptance Criteria may map to multiple tests where necessary.
+- If a Requirement or Acceptance Criterion cannot be objectively tested, STOP and return:
+  Specification clarification required.
 
 Output format:
 
 test-spec.md
 
 Test ID: T001
-Requirement:
+Related Acceptance Criterion:
+Related Requirement:
 Preconditions:
 Action:
 Expected Result:
 
 Test ID: T002
-Requirement:
+Related Acceptance Criterion:
+Related Requirement:
 Preconditions:
 Action:
 Expected Result:
