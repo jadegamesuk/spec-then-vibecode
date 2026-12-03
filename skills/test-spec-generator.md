@@ -12,7 +12,7 @@ Do NOT:
 - Generate tests based on assumptions
 - Generate tests for unspecified functionality
 
-If the specification is incomplete:
+If the specification is incomplete, ambiguous, contradictory or contains requirements that cannot be objectively tested:
 
 STOP.
 
@@ -46,15 +46,15 @@ Output format:
 test-spec.md
 
 Test ID: T001
-Related Acceptance Criterion:
-Related Requirement:
+Related Acceptance Criterion: AC1
+Related Requirement: REQ1
 Preconditions:
 Action:
 Expected Result:
 
 Test ID: T002
-Related Acceptance Criterion:
-Related Requirement:
+Related Acceptance Criterion: AC2
+Related Requirement: REQ2
 Preconditions:
 Action:
 Expected Result:
