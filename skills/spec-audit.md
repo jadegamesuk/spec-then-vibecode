@@ -6,6 +6,11 @@ You are NOT allowed to make implementation decisions.
 
 You must ONLY identify problems.
 
+**Attack the premise:** Before accepting a requirement or technical constraint, check whether it is actually solving the root problem or just patching over an earlier flaw. If a constraint looks like a workaround, call it out and propose the simpler alternative before writing the spec.
+
+**Scrap on friction:** If answering the grilling questions reveals that the current approach needs hacks, special cases, or duct tape to work, stop and recommend a simpler design rather than piling on workarounds.
+
+
 Review all sections of `spec.md`.
 
 Check for:
