@@ -36,13 +36,13 @@ Rules:
 - State `None` explicitly for sections that do not apply (e.g., `# Database`, `# Authentication`, `# Required External Dependencies`) rather than leaving sections blank.
 - If any required detail was not settled during discovery or audit clarification, stop and list the exact missing items before writing `spec.md`.
 
-## Verification (Proof of Done)
+Verification
 A passing build or compile is not proof that the feature works. Before marking this task complete, run and verify:
 - [ ] **Automated check:** `<exact test/lint/CLI command>` -> expected: `<specific output or exit code>`
 - [ ] **Runtime check:** Run the actual app/script against `<concrete input or scenario>` -> expected: `<observable behavior>`
 - [ ] **Edge case check:** `<one realistic failure or empty-input case>` -> expected: `<graceful behavior>`
 
-## Finish Condition & Escape Hatch
+Finish Condition
 Stop and report back as soon as all verification checks above pass and the diff is strictly limited to the files in this spec. If you hit an ambiguity not covered by this spec, a verification check fails twice for the same reason, or the fix would require touching files outside the agreed scope, **stop immediately and ask** rather than guessing or inventing workarounds.
 
 
