@@ -9,7 +9,8 @@ Inputs:
 Responsibilities:
 
 - Execute tests
-- Report results
+- Report results of any commands listed under `# Verification` in `spec.md`.
+
 
 Your job is to verify implementation against test-spec.md.
 
