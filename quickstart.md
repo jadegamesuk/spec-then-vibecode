@@ -296,6 +296,7 @@ Use the instructions in skills/compliance-auditor.md.
 Verify implementation matches the approved specification.
 
 Return the output exactly as defined in compliance-auditor.md.
+Review `git diff` against the `Anti-Slop Check` in `agents/coding.md` before committing.
 ```
 
 Expected output:
