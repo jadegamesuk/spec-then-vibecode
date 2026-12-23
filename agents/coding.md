@@ -44,3 +44,12 @@ Success Criteria:
 - All tasks implemented
 - All acceptance criteria addressed
 - No functionality beyond specification exists
+
+## Anti-Slop Check
+Flag and remove any of the following before finishing:
+- **Narrating comments:** Comments that restate *what* the code does instead of explaining a non-obvious *why*.
+- **Unrequested defensive code:** "Just in case" try/catch blocks, fallbacks, or null checks for states that cannot happen under the spec.
+- **Dead compatibility paths:** Unused shims, deprecated aliases, or leftover code kept "for safety" when nothing calls it.
+- **Unrelated edits:** Formatting churn, renamed variables, or refactors in lines/files not required by the spec.
+
+
