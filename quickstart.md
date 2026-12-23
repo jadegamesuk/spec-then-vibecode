@@ -54,6 +54,8 @@ Project Constraints
 Authentication
 Acceptance Criteria
 Required External Dependencies
+Verification
+Finish Condition
 ```
 
 If using skills/spec-writer.md, copy and paste:
