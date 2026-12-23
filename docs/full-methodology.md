@@ -30,6 +30,8 @@ The methodology follows these steps:
 - `# Authentication`: How users authenticate to access the product (e.g., None, Google login, OAuth2, session cookies)
 - `# Acceptance Criteria`: Objectively verifiable outcomes required for completion (e.g., user uploads valid file, user is informed upload succeeded, invalid file formats rejected with clear error, progress bar updates during processing)
 - `# Required External Dependencies`: External APIs, models, or third-party services required (e.g., `None`)
+- `# Verification`: Concrete proof-of-done checks beyond a passing build (e.g., exact test/CLI command and expected exit/output, a real runtime scenario, and one failure/edge case)
+- `# Finish Condition`: Exact completion and stop rules for autonomous runs (e.g., halt when checks pass and diffs stay in scope; stop and ask instead of guessing on ambiguity, two identical verification failures, or out-of-scope edits)
 
 ---
 
