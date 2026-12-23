@@ -33,18 +33,10 @@ Rules:
   - `# Verification`
   - `# Finish Condition`
 - Write requirements and acceptance criteria in concrete, objectively verifiable terms (specific inputs, actions, limits, error responses, and expected outputs).
+- Populate `# Verification` with concrete proof-of-done checks (exact test/lint/CLI command and expected output/exit code, one real runtime scenario, and one failure/edge case) rather than relying on a passing build alone.
+- Populate `# Finish Condition` with the stop rule (report back when checks pass and diffs stay within spec files) and escape hatch (stop and ask on ambiguity, two identical verification failures, or out-of-scope edits).
 - State `None` explicitly for sections that do not apply (e.g., `# Database`, `# Authentication`, `# Required External Dependencies`) rather than leaving sections blank.
 - If any required detail was not settled during discovery or audit clarification, stop and list the exact missing items before writing `spec.md`.
-
-Verification
-A passing build or compile is not proof that the feature works. Before marking this task complete, run and verify:
-- [ ] **Automated check:** `<exact test/lint/CLI command>` -> expected: `<specific output or exit code>`
-- [ ] **Runtime check:** Run the actual app/script against `<concrete input or scenario>` -> expected: `<observable behavior>`
-- [ ] **Edge case check:** `<one realistic failure or empty-input case>` -> expected: `<graceful behavior>`
-
-Finish Condition
-Stop and report back as soon as all verification checks above pass and the diff is strictly limited to the files in this spec. If you hit an ambiguity not covered by this spec, a verification check fails twice for the same reason, or the fix would require touching files outside the agreed scope, **stop immediately and ask** rather than guessing or inventing workarounds.
-
 
 Output format:
 
