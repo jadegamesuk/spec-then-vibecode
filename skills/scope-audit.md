@@ -23,6 +23,8 @@ Review the following sections:
 - Authentication
 - Acceptance Criteria
 - Required External Dependencies
+- Verification
+- Finish Condition
 
 Check for:
 
