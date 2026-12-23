@@ -30,6 +30,8 @@ Rules:
   - `# Authentication`
   - `# Acceptance Criteria`
   - `# Required External Dependencies`
+  - `# Verification`
+  - `# Finish Condition`
 - Write requirements and acceptance criteria in concrete, objectively verifiable terms (specific inputs, actions, limits, error responses, and expected outputs).
 - State `None` explicitly for sections that do not apply (e.g., `# Database`, `# Authentication`, `# Required External Dependencies`) rather than leaving sections blank.
 - If any required detail was not settled during discovery or audit clarification, stop and list the exact missing items before writing `spec.md`.
