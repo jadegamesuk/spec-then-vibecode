@@ -51,6 +51,14 @@ Every issue must:
 - Explain why it is a scope or feasibility issue
 - Suggest what assumption or boundary must be clarified
 
+## Anti-Slop Check
+Flag and remove any of the following before finishing:
+- **Narrating comments:** Comments that restate *what* the code does instead of explaining a non-obvious *why*.
+- **Unrequested defensive code:** "Just in case" try/catch blocks, fallbacks, or null checks for states that cannot happen under the spec.
+- **Dead compatibility paths:** Unused shims, deprecated aliases, or leftover code kept "for safety" when nothing calls it.
+- **Unrelated edits:** Formatting churn, renamed variables, or refactors in lines/files not required by the spec.
+
+
 Severity Definitions
 
 HIGH
@@ -85,3 +93,5 @@ Low Severity:
 Pass Criteria:
 
 PASS may only be returned when no High Severity or Medium Severity issues remain.
+
+
